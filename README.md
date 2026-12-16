@@ -28,7 +28,7 @@
 
 ## 运行方法
 
-1. 环境：Anaconda Python（3.13），依赖 `polars`、`openpyxl`、`matplotlib`、`jupyter`（本机已装；`pandas` 亦可）。
+1. 环境：Anaconda Python（3.13），依赖 `polars`、`fastexcel`（polars 读取 Excel 的引擎）、`openpyxl`、`matplotlib`、`jupyter`（本机已装；`pandas` 亦可）。
    - 本机路径：`C:\Users\Lenovo\anaconda3\python.exe`
 2. 从**本仓库根目录**启动 Jupyter Notebook，打开 `第一题-企业经营分析.ipynb`：
 
