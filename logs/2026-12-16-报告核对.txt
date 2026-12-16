@@ -1,0 +1,88 @@
+D:\github-lab\ml-lpc-homework-q1\scripts\verify_report.py:137: DeprecationWarning: `is_in` with a collection of the same datatype is ambiguous and deprecated.
+Please use `implode` to return to previous behavior.
+
+See https://github.com/pola-rs/polars/issues/22149 for more information.
+  close(r21.filter(pl.col("firm_id").is_in(only21["firm_id"]))["revenue"].mean(), q3["only_2021"]["mean_2021"], 1e-6)
+D:\github-lab\ml-lpc-homework-q1\scripts\verify_report.py:138: DeprecationWarning: `is_in` with a collection of the same datatype is ambiguous and deprecated.
+Please use `implode` to return to previous behavior.
+
+See https://github.com/pola-rs/polars/issues/22149 for more information.
+  and close(r20.filter(pl.col("firm_id").is_in(only20["firm_id"]))["revenue"].mean(), q3["only_2020"]["mean_2020"], 1e-6))
+======================================================================
+一、从结果表独立重算，与 report_data.json 比对
+======================================================================
+[PASS] 企业年度表 5025 行 —— 5025
+[PASS] 企业总数 1000 家
+[PASS] ① revenue 分布统计（n/均值/中位数/标准差/Q1/Q3/最小/最大）与 JSON 一致 —— n=4858 mean=6662.0296 median=3589.0300 std=19063.6618
+[PASS] ① margin 分布统计（n/均值/中位数/标准差/Q1/Q3/最小/最大）与 JSON 一致 —— n=4707 mean=0.0825 median=0.0806 std=0.1698
+[PASS] ① 营收为 0 的条数 46
+[PASS] ① 营收正数条数 4812
+[PASS] ① 利润率为负 1429 条 / 30.4%
+[PASS] ① 利润率有效 4707 条
+[PASS] ② 2019 服务业 企业数 175
+[PASS] ② 算术平均 0.0978 与 2019 服务业重算一致 —— 0.097783
+[PASS] ② 汇总比率 0.0684 与 Σ净利润/Σ营收重算一致 —— 0.068393
+[PASS] ② 营收合计 1,233,884.63、净利润合计 84,389.43 万元
+[PASS] ② 留一法 E000002 营收/净利润/利润率/占比/删去后比率与重算一致 —— LOO=0.0997 (+0.0314)
+[PASS] ② 留一法 E000946 营收/净利润/利润率/占比/删去后比率与重算一致 —— LOO=0.0628 (-0.0056)
+[PASS] ② 留一法 E000686 营收/净利润/利润率/占比/删去后比率与重算一致 —— LOO=0.0638 (-0.0046)
+[PASS] ③ 全样本 756→792 家、平衡样本 687 家、仅 2020 年 69 家、仅 2021 年 105 家
+[PASS] ③ 全样本均值/差额与重算一致（6345.81→6330.95，-14.86）
+[PASS] ③ 平衡样本 2020/2021 均值与差额与重算一致（6353.99→6577.86，+223.88） —— 6353.99 -> 6577.86 (+223.88)
+[PASS] ③ 仅 2021 年有值均值 4715.40、仅 2020 年有值均值 6264.40
+[PASS] ③ 两种口径差额之差 238.74 万元 —— 238.7405
+[PASS] ④ revenue 缺失 167 条（3.32%）
+[PASS] ④ net_profit 缺失 116 条（2.31%）
+[PASS] ④ assets 缺失 14 条（0.28%）
+[PASS] ④ liabilities 缺失 8 条（0.16%）
+[PASS] ④ equity 缺失 8 条（0.16%）
+[PASS] ④ employees 缺失 8 条（0.16%）
+[PASS] ④ industry 缺失 182 条（3.62%）
+[PASS] ④ exit_date 缺失 4900 条（97.51%）
+[PASS] ④ 未匹配登记 11 条 / 2 家（E000081、E000559）
+[PASS] ④ 年度覆盖表合计：未匹配登记 11、未匹配属性 58、已匹配但行业为空 124、行业缺失 182
+[PASS] ④ 利润率有效且行业已知 4542 条（90.39%）
+======================================================================
+二、核对 JSON 与已执行 Notebook 第 7 小题实际输出
+======================================================================
+[PASS] Notebook 最后一个代码单元为第 7 小题整理代码
+[PASS] Notebook 实际输出包含引用的关键数值 —— []
+[PASS] Notebook 全程无 error 输出
+======================================================================
+三、逐项核对 HTML 报告（数值、单位、简表、结论、图片）
+======================================================================
+[PASS] HTML 结构完整（DOCTYPE/html/head/body 闭合）
+[PASS] HTML 不依赖外部网络资源（无 http/https 外链）
+[PASS] HTML 文件可正常按 UTF-8 读取且内容完整（字符数） —— 14932 字符
+[PASS] HTML 包含全部 50 个由 JSON 格式化的关键数值 —— []
+[PASS] HTML 包含关键标识：E000002
+[PASS] HTML 包含关键标识：E000946
+[PASS] HTML 包含关键标识：E000686
+[PASS] HTML 包含关键标识：REP-E000002-2019-1
+[PASS] HTML 包含关键标识：2019 年 服务业
+[PASS] HTML 包含关键标识：2020→2021
+[PASS] HTML 包含关键标识：E000081
+[PASS] HTML 包含关键标识：E000559
+[PASS] HTML 包含关键标识：简表 1
+[PASS] HTML 包含关键标识：简表 2
+[PASS] HTML 标明单位/口径：万元
+[PASS] HTML 标明单位/口径：万元/人
+[PASS] HTML 标明单位/口径：个百分点
+[PASS] HTML 标明单位/口径：小数
+[PASS] HTML 标明单位/口径：样本标准差
+[PASS] HTML 说明 0.0825 即 8.25% 的小数口径
+[PASS] HTML 简表 1 含企业数 175 家与两种利润率行
+[PASS] HTML 简表 2 含全样本 756 → 792、平衡样本 687 两种口径行
+[PASS] HTML 的四问结论与边界声明齐全 —— []
+[PASS] HTML 未作因果性断言（存在否定式声明，无肯定式因果断言）
+[PASS] HTML 引用 3 张本地图片 —— ['2026-12-16-revenue_hist_box.png', '2026-12-16-profit_margin_hist_box.png', '2026-12-16-revenue_change_lines.png']
+[PASS] 图片存在：2026-12-16-revenue_hist_box.png
+[PASS] 图片存在：2026-12-16-profit_margin_hist_box.png
+[PASS] 图片存在：2026-12-16-revenue_change_lines.png
+[PASS] HTML 图片说明含：营业收入直方图与箱形图
+[PASS] HTML 图片说明含：利润率直方图与箱形图
+[PASS] HTML 图片说明含：相邻年份平均营业收入差额折线图
+[PASS] HTML 指标定义表含 4 项指标及有效记录数（4707/4960/4799/3572）
+[PASS] HTML 记录 24 组中 15 组低于、9 组高于
+======================================================================
+核对结果：ALL PASS —— HTML 与 Notebook/结果数据的数值、单位、简表与结论一致

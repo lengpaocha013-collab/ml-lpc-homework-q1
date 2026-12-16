@@ -9,7 +9,9 @@
 | 作答 Notebook | `第一题-企业经营分析.ipynb` | 从本仓库根目录启动，按第 1—7 小题顺序作答 |
 | 项目规则 | `CODEBUDDY.md` | 路径、数据处理要求、结果检查方法、迭代经验约定（参考课件 02） |
 | 原始数据 | `data/` | 课程统一提供，仅存本地，不上传 GitHub |
-| 结果与报告 | `outputs/` | 清洗结果、指标表、统计表、图表、HTML 分析报告 |
+| 结果与报告 | `outputs/` | 清洗结果、指标表、统计表、图表、`2026-12-16-analysis_report.html`（第 7 小题 HTML 分析报告） |
+| 报告脚本 | `scripts/build_report.py` | 读取 `outputs/2026-12-16-report_data.json` 生成 HTML 报告 |
+| 核对脚本 | `scripts/verify_report.py` | 从结果表重算并与报告、Notebook 输出逐项核对（输出 `logs/2026-12-16-报告核对.txt`） |
 | 计划与经验 | `notes/plan.md`、`notes/lessons.md` | 任务清单、迭代经验 |
 | 过程记录 | `logs/` | AI 交互与迭代记录 |
 
@@ -37,8 +39,20 @@
    C:\Users\Lenovo\anaconda3\Scripts\jupyter.exe notebook
    ```
 
-3. 按第 1—7 小题顺序运行全部单元格，保留实际运行输出并保存 Notebook。
-4. 第 7 小题的独立 HTML 分析报告另存到 `outputs/`；检查前重启内核并从头顺序运行。
+3. 按第 1—7 小题顺序运行全部单元格，保留实际运行输出并保存 Notebook。可用如下命令从头完整重跑（等价于重启内核顺序执行并另存输出）：
+
+   ```bash
+   C:\Users\Lenovo\anaconda3\Scripts\jupyter.exe nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 "第一题-企业经营分析.ipynb"
+   ```
+
+4. 第 7 小题的独立 HTML 分析报告另存到 `outputs/2026-12-16-analysis_report.html`（引用同目录本地图片），由脚本依据 Notebook 第 7 小题写出的 `outputs/2026-12-16-report_data.json` 生成并核对：
+
+   ```bash
+   C:\Users\Lenovo\anaconda3\python.exe scripts\build_report.py
+   C:\Users\Lenovo\anaconda3\python.exe scripts\verify_report.py
+   ```
+
+   核对脚本任一项失败会以非零退出码结束；全部通过输出 `ALL PASS`，记录见 `logs/2026-12-16-报告核对.txt`。
 
 ## 目录结构
 
@@ -49,7 +63,10 @@ ml-lpc-homework-q1/
 ├── .gitignore                    # 忽略 data/ 等
 ├── 第一题-企业经营分析.ipynb      # 作答入口
 ├── data/                         # 课程原始数据（本地保留，不入库）
-├── outputs/                      # 另存结果、图表、HTML 报告
+├── outputs/                      # 另存结果、图表、HTML 分析报告（含 report_data.json）
+├── scripts/
+│   ├── build_report.py           # 由 report_data.json 生成 HTML 报告
+│   └── verify_report.py          # 报告 / Notebook / 结果表逐项核对
 ├── notes/
 │   ├── plan.md                   # 任务清单
 │   └── lessons.md                # 迭代经验

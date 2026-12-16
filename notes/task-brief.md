@@ -148,3 +148,32 @@
 ## 输出
 - Notebook 第 6 小题代码与实际输出、作答说明；
 - `outputs/2026-12-16-industry_margin_compare.csv`、`outputs/2026-12-16-revenue_change_compare.csv`、`outputs/2026-12-16-revenue_change_lines.png`。
+
+---
+
+# 任务说明书｜第一题 第 7 小题：总结四问、HTML 报告与提交
+
+## 目标
+（1）用代码整理四问引用的结果并另存 JSON；（2）撰写四问答案（经营表现、指标算法、样本范围、数据局限）写进 Notebook；（3）重启内核从头顺序运行全部代码，检查表格与图表并保存含实际输出的 Notebook；（4）依据真实运行结果制作独立 HTML 报告（回答四问 + 两张简表 + 图表），逐项核对数值、单位与结论；（5）记录 AI 交互、人工检查与修改、迭代经验，最终把第一题全部内容 push 到对应远程仓库。
+
+## 上下文
+- 数据与结果：`outputs/2026-12-16-enterprise_metrics.parquet`（第 4 小题指标表）、`outputs/2026-12-16-yearly_coverage.csv`（第 5 小题覆盖表）、第 6 小题的行业利润率表与相邻年份表、三张图（两张分布图 + 一张差额折线图）。
+- 规则：`CODEBUDDY.md` 第 2 节第 7 小题与第 4 节结果检查方法；题面第 7 小题。
+
+## 约束
+- 报告是独立 HTML，不以 Notebook 直接导出替代；只引用本地资源，不依赖外网（字体用系统字体、无 CDN）。
+- 报告全部数值来自 Notebook 第 7 小题代码生成的 `outputs/2026-12-16-report_data.json`，不手工转抄，保证“Notebook 实跑结果 → JSON → HTML”链路一致。
+- 四问答案与报告不得把统计差异或均值变化写成因果关系；必须包含两张简表（2019 年 服务业两种利润率对比；2020→2021 全样本 vs 平衡样本对比）。
+- 提交内容不得包含 `data/` 原始数据（`.gitignore` 已忽略）。
+
+## 验证
+- 内核重启（`jupyter nbconvert --execute --inplace` 使用全新内核）从头到尾顺序执行全部代码：退出码 0，全部代码单元无 error 输出。
+- `scripts/verify_report.py`：从指标表/覆盖表独立重算 ① 分布统计、② 19 服务业两种利润率与留一法、③ 2020→2021 全样本/平衡样本、④ 缺失与未匹配计数，与 JSON 比对；再核对 Notebook 最后一个代码单元实际输出包含引用数值；再逐项检查 HTML 的结构、50 个关键数值、单位、两张简表、结论边界声明、3 张本地图片引用；全部 PASS（记录 `logs/2026-12-16-报告核对.txt`）。
+- 视觉检查：用 Edge 无头模式打开 `outputs/2026-12-16-analysis_report.html` 截图检查版式与三张图片显示正常（报告可打开）。
+- push 后核对远程：`git ls-remote origin main` 与本地 HEAD 一致；确认远程不含 `data/` 文件。
+
+## 输出
+- Notebook：第 7 小题整理代码与实际输出、四问作答说明；`outputs/2026-12-16-report_data.json`。
+- 报告：`outputs/2026-12-16-analysis_report.html`（独立 HTML，引用 3 张本地 PNG）。
+- 脚本：`scripts/build_report.py`、`scripts/verify_report.py`；核对记录 `logs/2026-12-16-报告核对.txt`。
+- 记录：`logs/2026-12-16-第7小题报告与提交.md`、`notes/plan.md`、`notes/lessons.md`。
